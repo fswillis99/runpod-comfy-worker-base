@@ -50,9 +50,7 @@ Set `SERVE_API_LOCALLY=true` to expose the RunPod handler REST API on `0.0.0.0` 
 ```json
 {
   "input": {
-    "workflow": {
-      /* ComfyUI API-format node graph */
-    },
+    "workflow": {/* ComfyUI API-format node graph */},
     "images": [{ "name": "input.png", "image": "data:image/png;base64,..." }],
     "comfy_org_api_key": "optional"
   }
