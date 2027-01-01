@@ -11,8 +11,13 @@ This is a RunPod serverless worker that runs ComfyUI for image generation. Model
 Builds run on Google Cloud Build — there is no local build command for the full image. To trigger a build:
 
 ```bash
+cp .env.example .env   # once, then set GCP_PROJECT_ID in .env
+set -a; source .env; set +a
+```
+
+```bash
 gcloud builds submit \
-  --project=project-b882ddad-b8b1-4a5c-908 \
+  --project="$GCP_PROJECT_ID" \
   --config=comfy-worker/cloudbuild.yaml \
   .
 ```

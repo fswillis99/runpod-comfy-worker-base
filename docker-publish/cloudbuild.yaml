@@ -14,7 +14,7 @@ steps:
         crane auth login index.docker.io -u "$$DOCKERHUB_USERNAME" -p "$$DOCKERHUB_TOKEN"
 
         crane copy \
-          us-central1-docker.pkg.dev/project-b882ddad-b8b1-4a5c-908/runpod/comfy-worker:latest \
+          us-central1-docker.pkg.dev/$PROJECT_ID/runpod/comfy-worker:latest \
           fswillis99/runpod-comfy-worker:latest
     secretEnv:
       - DOCKERHUB_USERNAME
@@ -22,9 +22,9 @@ steps:
 
 availableSecrets:
   secretManager:
-    - versionName: projects/project-b882ddad-b8b1-4a5c-908/secrets/dockerhub-username/versions/latest
+    - versionName: projects/$PROJECT_ID/secrets/dockerhub-username/versions/latest
       env: DOCKERHUB_USERNAME
-    - versionName: projects/project-b882ddad-b8b1-4a5c-908/secrets/dockerhub-token/versions/latest
+    - versionName: projects/$PROJECT_ID/secrets/dockerhub-token/versions/latest
       env: DOCKERHUB_TOKEN
 
 options:

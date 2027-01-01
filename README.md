@@ -46,6 +46,13 @@ This writes the credential helper entry to `~/.docker/config.json`. Subsequent `
 
 ## Building
 
+Set your GCP project ID once, then load it into your shell before running `gcloud` commands:
+
+```bash
+cp .env.example .env   # then edit .env
+set -a; source .env; set +a
+```
+
 ### Worker image (RunPod)
 
 Builds are handled by Google Cloud Build. After running the one-time setup:
@@ -56,7 +63,7 @@ bash scripts/setup-cloudbuild.sh
 
 # Build and push to Artifact Registry
 gcloud builds submit \
-  --project=project-b882ddad-b8b1-4a5c-908 \
+  --project="$GCP_PROJECT_ID" \
   --config=comfy-worker/cloudbuild.yaml \
   .
 ```
@@ -69,7 +76,7 @@ After the worker build completes, copy it to Docker Hub using `crane` (no layer 
 
 ```bash
 gcloud builds submit \
-  --project=project-b882ddad-b8b1-4a5c-908 \
+  --project="$GCP_PROJECT_ID" \
   --config=docker-publish/cloudbuild.yaml \
   --no-source
 ```
@@ -82,15 +89,15 @@ The model-base image contains only the baked-in model files. It is built separat
 
 ```bash
 gcloud builds submit \
-  --project=project-b882ddad-b8b1-4a5c-908 \
+  --project="$GCP_PROJECT_ID" \
   --config=model-base/cloudbuild.yaml \
   model-base/
 ```
 
 The build uses a 500 GB disk and pushes to Artifact Registry as:
 
-- `us-central1-docker.pkg.dev/project-b882ddad-b8b1-4a5c-908/runpod/model-base:latest`
-- `us-central1-docker.pkg.dev/project-b882ddad-b8b1-4a5c-908/runpod/model-base:YYYYMMDD-HHMM`
+- `us-central1-docker.pkg.dev/$GCP_PROJECT_ID/runpod/model-base:latest`
+- `us-central1-docker.pkg.dev/$GCP_PROJECT_ID/runpod/model-base:YYYYMMDD-HHMM`
 
 ## RunPod Deployment
 
