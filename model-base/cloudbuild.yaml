@@ -16,19 +16,19 @@ steps:
       - date -u +%Y%m%d-%H%M | tee /workspace/tag.txt
 
   # Build the image with both :latest and :YYYYMMDD-HHMM tags
-  # Cache from us-central1-docker.pkg.dev/project-b882ddad-b8b1-4a5c-908/runpod/comfy-worker:latest
+  # Cache from us-central1-docker.pkg.dev/$PROJECT_ID/runpod/comfy-worker:latest
   - name: "gcr.io/cloud-builders/docker"
     entrypoint: "bash"
     args:
       - "-c"
       - |
         TAG=$$(cat /workspace/tag.txt)
-        docker pull us-central1-docker.pkg.dev/project-b882ddad-b8b1-4a5c-908/runpod/model-base:latest || true
+        docker pull us-central1-docker.pkg.dev/$PROJECT_ID/runpod/model-base:latest || true
         docker build \
           -f Dockerfile \
-          --cache-from us-central1-docker.pkg.dev/project-b882ddad-b8b1-4a5c-908/runpod/model-base:latest \
-          -t us-central1-docker.pkg.dev/project-b882ddad-b8b1-4a5c-908/runpod/model-base:latest \
-          -t us-central1-docker.pkg.dev/project-b882ddad-b8b1-4a5c-908/runpod/model-base:$${TAG} \
+          --cache-from us-central1-docker.pkg.dev/$PROJECT_ID/runpod/model-base:latest \
+          -t us-central1-docker.pkg.dev/$PROJECT_ID/runpod/model-base:latest \
+          -t us-central1-docker.pkg.dev/$PROJECT_ID/runpod/model-base:$${TAG} \
           .
 
   # Push both tags to Artifact Registry
@@ -38,14 +38,14 @@ steps:
       - "-c"
       - |
         TAG=$$(cat /workspace/tag.txt)
-        docker push us-central1-docker.pkg.dev/project-b882ddad-b8b1-4a5c-908/runpod/model-base:latest
-        docker push us-central1-docker.pkg.dev/project-b882ddad-b8b1-4a5c-908/runpod/model-base:$${TAG}
+        docker push us-central1-docker.pkg.dev/$PROJECT_ID/runpod/model-base:latest
+        docker push us-central1-docker.pkg.dev/$PROJECT_ID/runpod/model-base:$${TAG}
 
 availableSecrets:
   secretManager:
-    - versionName: projects/project-b882ddad-b8b1-4a5c-908/secrets/dockerhub-username/versions/latest
+    - versionName: projects/$PROJECT_ID/secrets/dockerhub-username/versions/latest
       env: DOCKERHUB_USERNAME
-    - versionName: projects/project-b882ddad-b8b1-4a5c-908/secrets/dockerhub-token/versions/latest
+    - versionName: projects/$PROJECT_ID/secrets/dockerhub-token/versions/latest
       env: DOCKERHUB_TOKEN
 
 options:
